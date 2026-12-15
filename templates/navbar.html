@@ -1,0 +1,17 @@
+<nav>
+    <strong>NovaShop</strong>
+    <a href="{% url 'products:home' %}">خانه</a>
+    <a href="{% url 'products:list' %}">محصولات</a>
+    <a href="{% url 'cart:detail' %}">سبد خرید</a>
+    {% if request.user.is_authenticated %}
+        <span>{{ request.user.username }}</span>
+        <a href="{% url 'accounts:profile' %}">پروفایل</a>
+        <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button type="submit">خروج</button>
+        </form>
+    {% else %}
+        <a href="{% url 'accounts:register' %}">ثبت‌نام</a>
+        <a href="{% url 'accounts:login' %}">ورود</a>
+    {% endif %}
+</nav>

@@ -1,0 +1,8 @@
+<article class="product-card">
+    {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% endif %}
+    <h3>{{ product.name }}</h3>
+    <p>{{ product.category.name }}</p>
+    <p>{{ product.price }} تومان</p>
+    {% if product.stock > 0 %}<p class="available">موجود</p>{% else %}<p class="unavailable">ناموجود</p>{% endif %}
+    <a href="{% url 'products:detail' product.slug %}">مشاهده جزئیات</a>
+</article>

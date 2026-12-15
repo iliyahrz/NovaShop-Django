@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}خانه | NovaShop{% endblock %}
+{% block content %}
+<section class="hero"><h1>به NovaShop خوش آمدید</h1><p>فروشگاه تجهیزات دیجیتال</p></section>
+<h2>دسته‌بندی‌ها</h2>
+<div class="categories">
+    {% for category in categories %}
+        <a href="{% url 'products:list' %}?category={{ category.slug }}">{{ category.name }}</a>
+    {% empty %}<p>دسته‌بندی وجود ندارد.</p>{% endfor %}
+</div>
+<h2>جدیدترین محصولات</h2>
+<div class="products">
+    {% for product in products %}
+        {% include 'product_card.html' %}
+    {% empty %}<p>محصولی وجود ندارد.</p>{% endfor %}
+</div>
+<p><a href="{% url 'products:list' %}">مشاهده تمام محصولات</a></p>
+{% endblock %}

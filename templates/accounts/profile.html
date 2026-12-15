@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}پروفایل | NovaShop{% endblock %}
+{% block content %}
+<section class="panel">
+    <h2>پروفایل کاربری</h2>
+    <p>نام کاربری: {{ request.user.username }}</p>
+    <p>ایمیل: {{ request.user.email }}</p>
+    <p>تاریخ عضویت: {{ request.user.date_joined|date:"Y/m/d" }}</p>
+</section>
+{% endblock %}

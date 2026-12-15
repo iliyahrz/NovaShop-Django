@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} | NovaShop{% endblock %}
+{% block content %}
+<article class="detail">
+    <h2>{{ product.name }}</h2>
+    {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% endif %}
+    <p>دسته‌بندی: {{ product.category.name }}</p>
+    <p>توضیحات: {{ product.description }}</p>
+    <p>قیمت: {{ product.price }} تومان</p>
+    {% if product.stock > 0 %}<p>موجودی: {{ product.stock }}</p>{% else %}<p>ناموجود</p>{% endif %}
+    {% if product.stock > 0 %}
+        <form method="post" action="{% url 'cart:add' product.id %}">
+            {% csrf_token %}
+            <button type="submit">افزودن به سبد خرید</button>
+        </form>
+    {% endif %}
+    <p><a href="{% url 'products:list' %}">بازگشت به محصولات</a></p>
+</article>
+{% endblock %}

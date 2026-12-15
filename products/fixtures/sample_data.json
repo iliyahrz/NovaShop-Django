@@ -1,0 +1,238 @@
+[
+  {
+    "model": "products.category",
+    "pk": 1,
+    "fields": {
+      "name": "لپ‌تاپ",
+      "slug": "laptop",
+      "description": "",
+      "is_active": true,
+      "created_at": "2026-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "products.category",
+    "pk": 2,
+    "fields": {
+      "name": "موبایل",
+      "slug": "mobile",
+      "description": "",
+      "is_active": true,
+      "created_at": "2026-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "products.category",
+    "pk": 3,
+    "fields": {
+      "name": "هدفون",
+      "slug": "headphone",
+      "description": "",
+      "is_active": true,
+      "created_at": "2026-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "products.category",
+    "pk": 4,
+    "fields": {
+      "name": "لوازم جانبی",
+      "slug": "accessory",
+      "description": "",
+      "is_active": false,
+      "created_at": "2026-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 1,
+    "fields": {
+      "name": "Asus VivoBook",
+      "slug": "asus-vivobook",
+      "category": 1,
+      "description": "Digital equipment - Asus VivoBook. Laptop",
+      "price": 42000000,
+      "stock": 4,
+      "image": "products/asus-vivobook.png",
+      "is_active": true,
+      "created_at": "2026-01-01T10:00:00Z",
+      "updated_at": "2026-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 2,
+    "fields": {
+      "name": "Lenovo IdeaPad",
+      "slug": "lenovo-ideapad",
+      "category": 1,
+      "description": "Digital equipment - Lenovo IdeaPad. Laptop",
+      "price": 35000000,
+      "stock": 0,
+      "image": "products/lenovo-ideapad.png",
+      "is_active": true,
+      "created_at": "2026-01-02T10:00:00Z",
+      "updated_at": "2026-01-02T10:00:00Z"
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 3,
+    "fields": {
+      "name": "HP Pavilion",
+      "slug": "hp-pavilion",
+      "category": 1,
+      "description": "Digital equipment - HP Pavilion. Laptop",
+      "price": 48000000,
+      "stock": 5,
+      "image": "products/hp-pavilion.png",
+      "is_active": true,
+      "created_at": "2026-01-03T10:00:00Z",
+      "updated_at": "2026-01-03T10:00:00Z"
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 4,
+    "fields": {
+      "name": "Samsung Galaxy A55",
+      "slug": "samsung-a55",
+      "category": 2,
+      "description": "Digital equipment - Samsung Galaxy A55. Mobile",
+      "price": 22000000,
+      "stock": 8,
+      "image": "products/samsung-a55.png",
+      "is_active": true,
+      "created_at": "2026-01-04T10:00:00Z",
+      "updated_at": "2026-01-04T10:00:00Z"
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 5,
+    "fields": {
+      "name": "iPhone 13",
+      "slug": "iphone-13",
+      "category": 2,
+      "description": "Digital equipment - iPhone 13. Mobile",
+      "price": 46000000,
+      "stock": 2,
+      "image": "products/iphone-13.png",
+      "is_active": true,
+      "created_at": "2026-01-05T10:00:00Z",
+      "updated_at": "2026-01-05T10:00:00Z"
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 6,
+    "fields": {
+      "name": "Xiaomi Redmi Note",
+      "slug": "xiaomi-redmi",
+      "category": 2,
+      "description": "Digital equipment - Xiaomi Redmi Note. Mobile",
+      "price": 12500000,
+      "stock": 0,
+      "image": "products/xiaomi-redmi.png",
+      "is_active": true,
+      "created_at": "2026-01-06T10:00:00Z",
+      "updated_at": "2026-01-06T10:00:00Z"
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 7,
+    "fields": {
+      "name": "Sony Headphone",
+      "slug": "sony-headphone",
+      "category": 3,
+      "description": "Digital equipment - Sony Headphone. Headphone",
+      "price": 8500000,
+      "stock": 3,
+      "image": "products/sony-headphone.png",
+      "is_active": true,
+      "created_at": "2026-01-07T10:00:00Z",
+      "updated_at": "2026-01-07T10:00:00Z"
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 8,
+    "fields": {
+      "name": "JBL Headphone",
+      "slug": "jbl-headphone",
+      "category": 3,
+      "description": "Digital equipment - JBL Headphone. Headphone",
+      "price": 4200000,
+      "stock": 4,
+      "image": "products/jbl-headphone.png",
+      "is_active": true,
+      "created_at": "2026-01-08T10:00:00Z",
+      "updated_at": "2026-01-08T10:00:00Z"
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 9,
+    "fields": {
+      "name": "Anker Soundcore",
+      "slug": "anker-soundcore",
+      "category": 3,
+      "description": "Digital equipment - Anker Soundcore. Headphone",
+      "price": 2900000,
+      "stock": 1,
+      "image": "products/anker-soundcore.png",
+      "is_active": true,
+      "created_at": "2026-01-09T10:00:00Z",
+      "updated_at": "2026-01-09T10:00:00Z"
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 10,
+    "fields": {
+      "name": "USB-C Cable",
+      "slug": "usb-c-cable",
+      "category": 4,
+      "description": "Digital equipment - USB-C Cable. Accessory",
+      "price": 300000,
+      "stock": 20,
+      "image": "products/usb-c-cable.png",
+      "is_active": true,
+      "created_at": "2026-01-10T10:00:00Z",
+      "updated_at": "2026-01-10T10:00:00Z"
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 11,
+    "fields": {
+      "name": "Wireless Mouse",
+      "slug": "wireless-mouse",
+      "category": 4,
+      "description": "Digital equipment - Wireless Mouse. Accessory",
+      "price": 900000,
+      "stock": 10,
+      "image": "products/wireless-mouse.png",
+      "is_active": true,
+      "created_at": "2026-01-11T10:00:00Z",
+      "updated_at": "2026-01-11T10:00:00Z"
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 12,
+    "fields": {
+      "name": "Dell Inspiron",
+      "slug": "dell-inspiron",
+      "category": 1,
+      "description": "Digital equipment - Dell Inspiron. Laptop",
+      "price": 39000000,
+      "stock": 3,
+      "image": "products/dell-inspiron.png",
+      "is_active": false,
+      "created_at": "2026-01-12T10:00:00Z",
+      "updated_at": "2026-01-12T10:00:00Z"
+    }
+  }
+]

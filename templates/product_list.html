@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}محصولات | NovaShop{% endblock %}
+{% block content %}
+<h2>تمام محصولات</h2>
+<form method="get">
+    {{ form.non_field_errors }}
+    {{ form.page.errors }}
+    {% for field in form.visible_fields %}
+        <p>{{ field.label_tag }} {{ field }} {{ field.errors }}</p>
+    {% endfor %}
+    <button type="submit">اعمال فیلتر</button>
+    <a href="{% url 'products:list' %}">پاک کردن فیلترها</a>
+</form>
+<p>تعداد محصولات: {{ total_products }}</p>
+<div class="products">
+    {% for product in page_obj %}
+        {% include 'product_card.html' %}
+    {% empty %}<p>محصولی یافت نشد.</p>{% endfor %}
+</div>
+<div class="pagination">
+    {% if page_obj.has_previous %}
+        <a href="?{% if query_string %}{{ query_string }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">صفحه قبل</a>
+    {% endif %}
+    <span>صفحه {{ page_obj.number }} از {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+        <a href="?{% if query_string %}{{ query_string }}&amp;{% endif %}page={{ page_obj.next_page_number }}">صفحه بعد</a>
+    {% endif %}
+</div>
+{% endblock %}
