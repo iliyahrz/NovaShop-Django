@@ -24,3 +24,8 @@ nav form, .inline-form { display: inline; padding: 0; border: 0; background: tra
 table { width: 100%; border-collapse: collapse; background: white; }
 th, td { padding: 10px; text-align: right; border-bottom: 1px solid #ddd; }
 .table-wrap { overflow-x: auto; }
+.cart-item {background: white; padding: 20px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 8px;}
+.cart-item input {width: 70px; padding: 8px;}
+.cart-item button {padding: 8px 15px; cursor: pointer;}
+.success {color: green;}
+.error {color: red;}

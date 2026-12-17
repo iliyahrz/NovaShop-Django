@@ -9,10 +9,17 @@
     <p>قیمت: {{ product.price }} تومان</p>
     {% if product.stock > 0 %}<p>موجودی: {{ product.stock }}</p>{% else %}<p>ناموجود</p>{% endif %}
     {% if product.stock > 0 %}
+    {% if request.user.is_authenticated %}
         <form method="post" action="{% url 'cart:add' product.id %}">
             {% csrf_token %}
             <button type="submit">افزودن به سبد خرید</button>
         </form>
+
+    {% else %}
+        <a href="{% url 'accounts:login' %}">برای خرید وارد حساب کاربری شوید</a>
+    {% endif %}
+    {% else %}
+        <p>محصول ناموجود است.</p>
     {% endif %}
     <p><a href="{% url 'products:list' %}">بازگشت به محصولات</a></p>
 </article>

@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>سبد خرید</h2>
+
+{% for item in items %}
+
+    <div class="cart-item">
+
+        {% if item.product.image %}
+
+            <img src="{{ item.product.image.url }}"
+                 width="120">
+
+        {% endif %}
+
+        <h3>{{ item.product.name }}</h3>
+
+        <p>قیمت واحد: {{ item.product.price }} تومان</p>
+
+        <p>تعداد: {{ item.quantity }}</p>
+
+        <p>قیمت کل: {{ item.total_price }} تومان</p>
+
+
+        {% if not item.product.is_active or not item.product.category.is_active %}
+
+            <p style="color: red;">
+                این محصول غیرفعال شده است.
+            </p>
+
+        {% elif item.product.stock == 0 %}
+
+            <p style="color: red;">
+                این محصول ناموجود شده است.
+            </p>
+
+        {% elif item.quantity > item.product.stock %}
+
+            <p style="color: red;">
+                موجودی محصول کاهش یافته است.
+                لطفاً تعداد را تغییر دهید.
+            </p>
+
+        {% endif %}
+
+
+        {% if item.product.is_active and item.product.category.is_active and item.product.stock > 0 %}
+
+            <form method="post"
+                  action="{% url 'cart:update' item.id %}">
+
+                {% csrf_token %}
+
+                <input type="number"
+                       name="quantity"
+                       value="{{ item.quantity }}"
+                       min="1"
+                       max="{{ item.product.stock }}"
+                       required>
+
+                <button type="submit">
+                    تغییر تعداد
+                </button>
+
+            </form>
+
+        {% endif %}
+
+
+        <form method="post"
+              action="{% url 'cart:remove' item.id %}">
+
+            {% csrf_token %}
+
+            <button type="submit">
+                حذف محصول
+            </button>
+
+        </form>
+
+    </div>
+
+    <hr>
+
+{% empty %}
+
+    <p>سبد خرید شما خالی است.</p>
+
+{% endfor %}
+
+
+<h3>مبلغ کل سبد خرید: {{ total }} تومان</h3>
+
+<a href="{% url 'products:list' %}">
+    ادامه خرید
+</a>
+
+{% endblock %}

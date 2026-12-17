@@ -6,6 +6,7 @@
     {% if request.user.is_authenticated %}
         <span>{{ request.user.username }}</span>
         <a href="{% url 'accounts:profile' %}">پروفایل</a>
+        <a href="{% url 'cart:detail' %}">سبد خرید</a>
         <form method="post" action="{% url 'accounts:logout' %}">
             {% csrf_token %}
             <button type="submit">خروج</button>

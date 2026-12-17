@@ -65,7 +65,5 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 STATICFILES_DIRS = [BASE_DIR / 'static']
 
-INSTALLED_APPS += ['accounts']
+INSTALLED_APPS += ['accounts', 'cart']
 LOGIN_URL = '/accounts/login/'
-
-INSTALLED_APPS += ['cart']
